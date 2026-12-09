@@ -170,23 +170,23 @@ async function main() {
     console.error("Failed to fetch author or books:", error.message);
   }
 
-  // TODO: Fetch the loans for one member using a query string (/loans?memberId=1) and log how many books they have borrowed
+// TODO: Fetch the loans for one member using a query string (/loans?memberId=1) and log how many books they have borrowed
 
-  const BASE_URL = "https://matthew-dean-brown.github.io/lifechoices_api/";
+const API_URL = "https://matthew-dean-brown.github.io/lifechoices_api/";
 
-    async function logBorrowedBookCount(memberId) {
+async function logBorrowedBookCount(memberId) {
   try {
-    // Fetch the loans for one member using a query string
-    const response = await fetch(`${BASE_URL}/loans?memberId=${memberId}`);
+    const response = await fetch(API_URL);
 
     if (!response.ok) {
       throw new Error(`Request failed with status ${response.status}`);
     }
 
-    const loans = await response.json();
+    const data = await response.json();
 
-    // Log how many books they have borrowed
-    console.log(`Member ${memberId} has borrowed ${loans.length} book(s).`);
+    const memberLoans = data.loans.filter((loan) => loan.memberId === memberId);
+
+    console.log(`Member ${memberId} has borrowed ${memberLoans.length} book(s).`);
   } catch (error) {
     console.error("Could not fetch loans:", error.message);
   }
